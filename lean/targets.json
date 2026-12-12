@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-151153-B887-BeatonBrittVincularWilfEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a vincular pattern $P$, let $A_n(P)$ be the number of permutations of length $n$ that avoid $P$. Are $13\\text{-}24$ and $24\\text{-}13$ Wilf-equivalent? Equivalently, prove or disprove that\n$$\nA_n(13\\text{-}24)=A_n(24\\text{-}13)\\qquad\\text{for every integer }n\\ge 0.\n$$",
+          "title": "Beaton and Britt’s Wilf-equivalence conjecture for two vincular patterns",
+          "value": "This determines whether two length-four vincular patterns with two adjacent pairs have the same avoidance sequence. An affirmative answer joins their two entries in the Wilf classification."
+        },
+        "zh": {
+          "statement": "对邻接排列模式 $P$，记 $A_n(P)$ 为长度为 $n$ 且规避 $P$ 的排列数。$13\\text{-}24$ 与 $24\\text{-}13$ 是否 Wilf 等价？也就是说，请证明或否证下列命题\n$$\nA_n(13\\text{-}24)=A_n(24\\text{-}13)\\qquad\\text{对每个整数 }n\\ge 0.\n$$",
+          "title": "比顿与布里特关于两种邻接排列模式的 Wilf 等价猜想",
+          "value": "本题判定两个各含两对相邻位置的四元邻接排列模式是否具有同一规避计数序列。若成立，Wilf 分类表中的这两个条目可以合并。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicholas Beaton",
+          "Nathan Britt"
+        ],
+        "locator": "Section Six, subsection Two, page eighteen, Conjecture Six dot One, part Two.",
+        "path": "README.md",
+        "prior_credit": "Nicholas Beaton and Nathan Britt posed the conjecture in their preprint. Trureturing later gave a formal proof using a bijection obtained by reversing and rearranging maximal increasing runs.",
+        "revision": "d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
+        "sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9"
+      },
+      "state": "preparing",
+      "target_digest": "4e2bea8b8dc69c5e2cf2eb7872a12ebfa2a52657aac9925c7f8a6e566d2dda28"
+    }
+  }
 }
