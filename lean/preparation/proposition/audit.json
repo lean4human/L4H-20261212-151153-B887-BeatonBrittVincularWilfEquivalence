@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the reference range is empty and the empty list is the unique admissible permutation.",
+      "clause": "permutation-domain",
+      "conclusion": "The two cardinalities are taken over ordered permutations on the same size-specific alphabet.",
+      "definitions": "An ordered list permuting the range starting at one and having the given length is exactly a permutation of the required alphabet.",
+      "dependencies": "List permutation, the finite reference range, and the natural-number list type come from Mathlib.",
+      "hypotheses": "The list permutation relation enforces both the length and the occurrence of each alphabet value exactly once.",
+      "nonvacuity": "The increasing reference list satisfies the domain condition at every length and has no forbidden crossing of either kind.",
+      "quantifiers": "All natural lengths are admitted, and each avoidance class ranges over the permutations of its fixed length.",
+      "scope_and_credit": "This domain instantiates the permutations of length in Beaton and Britt's Section One and applies to both patterns in part Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With fewer than four entries no pair of starts fits. With four entries the single possible pair uses the whole permutation.",
+      "clause": "adjacent-position-pairs",
+      "conclusion": "Every allowed ordered pair of adjacent blocks appears in the universal test that forbids an occurrence.",
+      "definitions": "The two consecutive positions at each start enforce adjacency within each block, as required by the missing dashes.",
+      "dependencies": "Natural-number inequalities supply the index bounds used by the Lean list accesses, including the explicit proofs for the earlier indices.",
+      "hypotheses": "One-based starts become zero-based starts by subtracting one. The last-position test becomes a strict bound by the list length.",
+      "nonvacuity": "The second block can start immediately after the first. Taking the second start two positions after the first is admissible.",
+      "quantifiers": "The target tests every ordered pair of natural starting indices for which the two position blocks fit in the list.",
+      "scope_and_credit": "These position rules instantiate the authors' definition of a dash in Section One for the two patterns in part Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With just four positions the permutation with entries one, three, two, four realizes the unique possible occurrence of this pattern.",
+      "clause": "first-pattern-ranks",
+      "conclusion": "The strict chain gives ranks one and three in the earlier block and two and four in the later block.",
+      "definitions": "The first entry of the first block is smallest, then the first entry of the second, then the second entry of the first, then the last entry.",
+      "dependencies": "The rank test uses only strict order on natural numbers and projection from each pair of list values.",
+      "hypotheses": "The arguments to the crossing test are the earlier block followed by the later block, with both blocks in position order.",
+      "nonvacuity": "This orientation detects that four-entry witness, while the increasing permutation contains no crossing of this orientation.",
+      "quantifiers": "The strict comparison is applied to the values at every admissible ordered pair of blocks when the orientation is false.",
+      "scope_and_credit": "This is the first of the two patterns displayed by Beaton and Britt in Conjecture Six dot One, part Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With four positions the permutation with entries two, four, one, three realizes the unique possible occurrence of this pattern.",
+      "clause": "second-pattern-ranks",
+      "conclusion": "The strict chain gives ranks two and four in the earlier block and one and three in the later block.",
+      "definitions": "The first entry of the later block is smallest, then the first entry of the earlier, then the second entry of the later, then the remaining entry.",
+      "dependencies": "The true branch uses the same strict comparison and pair projections as the false branch, with the arguments exchanged.",
+      "hypotheses": "The list accesses still supply the earlier block first. The true branch exchanges the blocks in the crossing test.",
+      "nonvacuity": "This orientation detects its four-entry witness, and the increasing permutation still passes the avoidance test.",
+      "quantifiers": "The strict comparison with exchanged blocks is tested at every admissible pair of starts when the orientation is true.",
+      "scope_and_credit": "This is the second of the two patterns displayed by Beaton and Britt in Conjecture Six dot One, part Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths below four the position condition has no witness, and every permutation qualifies for both subtypes.",
+      "clause": "absence-of-occurrences",
+      "conclusion": "The predicate is exactly the absence of any occurrence of the selected pattern, as in the manuscript's definition of avoidance.",
+      "definitions": "The conjunction of list permutation and the universal negated rank test is membership in the subtype of avoiders.",
+      "dependencies": "The universal quantification over bounded positions and propositional negation express absence of an occurrence using only the target's local definitions.",
+      "hypotheses": "Each rank test is negated after the branch for the chosen pattern is selected. Position and bounds hypotheses restrict the tested pairs.",
+      "nonvacuity": "The increasing list survives both tests at every length. At length four each subtype excludes its corresponding rank-pattern witness.",
+      "quantifiers": "For each list and chosen pattern, the target requires absence of its rank condition at every admissible position pair.",
+      "scope_and_credit": "Section One of the authors' paper supplies the definition of avoidance. The formal proof uses the same predicates as the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths zero through three the respective counts are one, one, two, and six because no occurrence fits.",
+      "clause": "avoidance-counts",
+      "conclusion": "The two natural cardinalities implement the two avoidance counts defined in the manuscript and in the paper's introduction.",
+      "definitions": "Each element of an avoider subtype is determined by its ordered list. The cardinality therefore counts each qualifying permutation once.",
+      "dependencies": "Mathlib supplies natural cardinality. Finiteness follows from the fixed finite list-permutation family and its subtypes.",
+      "hypotheses": "Every underlying list belongs to the finite family of permutations of the reference range, so both subtypes are finite.",
+      "nonvacuity": "The increasing list shows each count is positive, and the four-entry examples show the two predicates can yield different sets.",
+      "quantifiers": "The cardinality on each side counts avoiders at the same arbitrary natural length, one side for each pattern.",
+      "scope_and_credit": "The avoidance-count notation follows Beaton and Britt. The fixed Trureturing result proves equality of these exact cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both counts are one. There is no lower cut beyond nonnegativity or upper cutoff on the quantified length.",
+      "clause": "wilf-equivalence-all-lengths",
+      "conclusion": "The positive target equates the count for the first pattern to the count for the second at every length. The citation proves that direction.",
+      "definitions": "Wilf equivalence means that the avoidance counts of the two chosen vincular patterns agree at every length.",
+      "dependencies": "The target uses Mathlib and local definitions. The separate proof candidate cites the pinned Trureturing theorem with the same universal equality.",
+      "hypotheses": "The only membership restrictions are being a permutation at the chosen length and avoiding the corresponding pattern.",
+      "nonvacuity": "The two classes are inhabited and differ as sets at length four, so equality of their counts has mathematical content beyond the empty case.",
+      "quantifiers": "The outer universal quantifier covers every natural length, equivalently every nonnegative integer length in both portal languages.",
+      "scope_and_credit": "Beaton and Britt posed the equality in part Two. Trureturing supplies the all-length proof. Part One has a separate four-pattern statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b9f3962674c99a0c662574248141fada3e81c5efd17354003245433a6ec24c4",
+  "repository": "lean4human/L4H-20261212-151153-B887-BeatonBrittVincularWilfEquivalence",
+  "reviewer_operation": "site-review-vTD4RSGwEcqLu4ezyRs7yKbZMP8uobtGi_SOGjBGZDA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The defining paragraphs on page one and Conjecture Six dot One, part Two, on page eighteen specify two length-four vincular patterns and equality of their avoidance counts for every length. The manuscript and target preserve the permutation alphabet, adjacency inside each pair, allowed spacing between pairs, both rank orders, avoidance, and the full natural-length equality. Page three explains the earlier attribution of part One and records the authors' independent statement of the present equivalence. The full part Two is captured, and the frozen Lean target has the same direction and scope as the registered Trureturing declaration.",
+  "source_digest": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9",
+  "target_id": "proposition"
+}
