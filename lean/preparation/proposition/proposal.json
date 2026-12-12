@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\pi=(\\pi_1,\\ldots,\\pi_n)$ be a permutation of $\\{1,\\ldots,n\\}$, with the empty permutation allowed when $n=0$.",
+      "id": "permutation-domain",
+      "lean_fragment": "p : List Nat // p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two pairs in an occurrence occupy positions $i,i+1$ and $j,j+1$, where $1\\le i$, $i+1<j$, and $j+1\\le n$. The pairs may be consecutive, so $j=i+2$ is allowed.",
+      "id": "adjacent-position-pairs",
+      "lean_fragment": "∀ (i j : Nat) (hij : i + 1 < j) (hj : j + 1 < p.length),\n          avoidEdges backward (p[i]'(by omega), p[i+1]'(by omega))\n            (p[j]'(by omega), p[j+1])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $13\\text{-}24$ satisfies $\\pi_i<\\pi_j<\\pi_{i+1}<\\pi_{j+1}$.",
+      "id": "first-pattern-ranks",
+      "lean_fragment": "e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $24\\text{-}13$ satisfies $\\pi_j<\\pi_i<\\pi_{j+1}<\\pi_{i+1}$.",
+      "id": "second-pattern-ranks",
+      "lean_fragment": "if backward then ¬ cross f e else ¬ cross e f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a pattern if it has no occurrence of that pattern.",
+      "id": "absence-of-occurrences",
+      "lean_fragment": "let avoidEdges (backward : Bool) (e f : Nat × Nat) : Prop :=\n    if backward then ¬ cross f e else ¬ cross e f\n  let avoiders (n : Nat) (backward : Bool) : Type :=\n    { p : List Nat // p.Perm (List.range' 1 n) ∧\n        ∀ (i j : Nat) (hij : i + 1 < j) (hj : j + 1 < p.length),\n          avoidEdges backward (p[i]'(by omega), p[i+1]'(by omega))\n            (p[j]'(by omega), p[j+1])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vincular pattern $P$, let $A_n(P)$ be the number of permutations of length $n$ that avoid $P$.",
+      "id": "avoidance-counts",
+      "lean_fragment": "Nat.card (avoiders n false) = Nat.card (avoiders n true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are $13\\text{-}24$ and $24\\text{-}13$ Wilf-equivalent? Equivalently, prove or disprove that\n$$\nA_n(13\\text{-}24)=A_n(24\\text{-}13)\\qquad\\text{for every integer }n\\ge 0.\n$$",
+      "id": "wilf-equivalence-all-lengths",
+      "lean_fragment": "∀ n : Nat, Nat.card (avoiders n false) = Nat.card (avoiders n true)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the two permutation avoidance classes and compares their cardinalities at every natural length, including zero. The pinned formal proof establishes the equality.",
+      "credit": "Nicholas Beaton and Nathan Britt posed part two of their conjecture in their 2026 preprint on the powered Catalan numbers. Trureturing later formalized the proof by a bijection built from maximal increasing runs.",
+      "motivation": "The paper's classification lists two length-four vincular patterns, each formed by two adjacent pairs, with identical avoidance counts through length eight. The conjecture asks whether this agreement holds at every length.",
+      "statement": "For a vincular pattern $P$, let $A_n(P)$ be the number of permutations of length $n$ that avoid $P$. Are $13\\text{-}24$ and $24\\text{-}13$ Wilf-equivalent? Equivalently, prove or disprove that\n$$\nA_n(13\\text{-}24)=A_n(24\\text{-}13)\\qquad\\text{for every integer }n\\ge 0.\n$$",
+      "title": "Beaton and Britt’s Wilf-equivalence conjecture for two vincular patterns"
+    },
+    "zh": {
+      "contribution": "冻结命题分别定义两种模式的排列规避类，比较每个自然数长度下的基数，其中包括长度为零。固定上游声明给出该等式的完整证明。",
+      "credit": "尼古拉斯·比顿与内森·布里特在二〇二六年关于幂卡特兰数的预印本中提出这项猜想的第二问。Trureturing 随后用极大递增段构造双射，给出形式化证明。",
+      "motivation": "论文的分类表列出两种各有两对相邻位置的四元邻接排列模式。两种模式的规避计数到长度八为止相同，原猜想问这种相等是否对所有长度成立。",
+      "statement": "对邻接排列模式 $P$，记 $A_n(P)$ 为长度为 $n$ 且规避 $P$ 的排列数。$13\\text{-}24$ 与 $24\\text{-}13$ 是否 Wilf 等价？也就是说，请证明或否证下列命题\n$$\nA_n(13\\text{-}24)=A_n(24\\text{-}13)\\qquad\\text{对每个整数 }n\\ge 0.\n$$",
+      "title": "比顿与布里特关于两种邻接排列模式的 Wilf 等价猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-151153-B887-BeatonBrittVincularWilfEquivalence",
+  "review_scope": {
+    "boundary_cases": "Zero length supplies one empty permutation. Below length four both patterns are absent. Starting the second pair immediately after the first is permitted.",
+    "correspondence": {
+      "conclusion": "The avoidance count for the pattern with ranks one, three, two, four equals that for the pattern with ranks two, four, one, three at every length.",
+      "correspondence": "The two rank orders are encoded by a strict crossing test and its block exchange. A zero-based list indexes the same pairs as the manuscript, and the two subtype cardinalities are compared.",
+      "definitions": "Section One defines adjacency within an undashed block, avoidance as absence of an occurrence, and Wilf equivalence as equality of all length-specific counts.",
+      "hypotheses": "Work with permutations on the first natural numbers starting at one, and test two disjoint adjacent position pairs in increasing position order.",
+      "reviewer": "site-review-vTD4RSGwEcqLu4ezyRs7yKbZMP8uobtGi_SOGjBGZDA",
+      "scope": "The frozen proposition covers the entire second part of the conjecture, including the empty permutation. Beaton and Britt are the proposers, and the formal settlement is credited to Trureturing.",
+      "source_statement": "Conjecture Six dot One, part Two, on page eighteen of Beaton and Britt's first arXiv version asks for Wilf equivalence of the two displayed vincular patterns."
+    },
+    "dependencies": "The target uses Mathlib list permutation, bounded list indexing, natural order and natural cardinality. The proof citation is a separately pinned Trureturing theorem.",
+    "domains": "The length is a natural number. For each length an ordered list permutes the consecutive alphabet starting at one. Natural indices identify the starts of the two adjacent pairs.",
+    "nonvacuity": "Both classes contain the increasing permutation at every length. At length four each pattern is realized by its own four-rank word, so the sets being compared can differ.",
+    "preparer": "site-publication-d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
+    "reviewer": "site-review-vTD4RSGwEcqLu4ezyRs7yKbZMP8uobtGi_SOGjBGZDA",
+    "source_sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9",
+    "target_digest": "4e2bea8b8dc69c5e2cf2eb7872a12ebfa2a52657aac9925c7f8a6e566d2dda28"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicholas Beaton",
+      "Nathan Britt"
+    ],
+    "locator": "Section Six, subsection Two, page eighteen, Conjecture Six dot One, part Two.",
+    "path": "README.md",
+    "prior_credit": "Nicholas Beaton and Nathan Britt posed the conjecture in their preprint. Trureturing later gave a formal proof using a bijection obtained by reversing and rearranging maximal increasing runs.",
+    "revision": "d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
+    "sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9"
+  },
+  "source_digest": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9",
+  "sources": {
+    "README.md": {
+      "sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cross (e f : Nat × Nat) : Prop := e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2\n  let avoidEdges (backward : Bool) (e f : Nat × Nat) : Prop :=\n    if backward then ¬ cross f e else ¬ cross e f\n  let avoiders (n : Nat) (backward : Bool) : Type :=\n    { p : List Nat // p.Perm (List.range' 1 n) ∧\n        ∀ (i j : Nat) (hij : i + 1 < j) (hj : j + 1 < p.length),\n          avoidEdges backward (p[i]'(by omega), p[i+1]'(by omega))\n            (p[j]'(by omega), p[j+1]) }\n  ∀ n : Nat, Nat.card (avoiders n false) = Nat.card (avoiders n true)\n",
+    "state": "preparing",
+    "target_digest": "4e2bea8b8dc69c5e2cf2eb7872a12ebfa2a52657aac9925c7f8a6e566d2dda28"
+  },
+  "target_id": "proposition"
+}

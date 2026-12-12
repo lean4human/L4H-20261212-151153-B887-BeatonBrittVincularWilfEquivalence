@@ -24,6 +24,30 @@
           "value": "本题判定两个各含两对相邻位置的四元邻接排列模式是否具有同一规避计数序列。若成立，Wilf 分类表中的这两个条目可以合并。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero length supplies one empty permutation. Below length four both patterns are absent. Starting the second pair immediately after the first is permitted.",
+        "correspondence": {
+          "conclusion": "The avoidance count for the pattern with ranks one, three, two, four equals that for the pattern with ranks two, four, one, three at every length.",
+          "correspondence": "The two rank orders are encoded by a strict crossing test and its block exchange. A zero-based list indexes the same pairs as the manuscript, and the two subtype cardinalities are compared.",
+          "definitions": "Section One defines adjacency within an undashed block, avoidance as absence of an occurrence, and Wilf equivalence as equality of all length-specific counts.",
+          "hypotheses": "Work with permutations on the first natural numbers starting at one, and test two disjoint adjacent position pairs in increasing position order.",
+          "reviewer": "site-review-vTD4RSGwEcqLu4ezyRs7yKbZMP8uobtGi_SOGjBGZDA",
+          "scope": "The frozen proposition covers the entire second part of the conjecture, including the empty permutation. Beaton and Britt are the proposers, and the formal settlement is credited to Trureturing.",
+          "source_statement": "Conjecture Six dot One, part Two, on page eighteen of Beaton and Britt's first arXiv version asks for Wilf equivalence of the two displayed vincular patterns."
+        },
+        "dependencies": "The target uses Mathlib list permutation, bounded list indexing, natural order and natural cardinality. The proof citation is a separately pinned Trureturing theorem.",
+        "domains": "The length is a natural number. For each length an ordered list permutes the consecutive alphabet starting at one. Natural indices identify the starts of the two adjacent pairs.",
+        "evidence": {
+          "audit_sha256": "155765e9a114e5e474fd93c0b096c42123531268f4e37b835be3d4d33b6ba987",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b9f3962674c99a0c662574248141fada3e81c5efd17354003245433a6ec24c4"
+        },
+        "nonvacuity": "Both classes contain the increasing permutation at every length. At length four each pattern is realized by its own four-rank word, so the sets being compared can differ.",
+        "preparer": "site-publication-d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
+        "reviewer": "site-review-vTD4RSGwEcqLu4ezyRs7yKbZMP8uobtGi_SOGjBGZDA",
+        "source_sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9",
+        "target_digest": "4e2bea8b8dc69c5e2cf2eb7872a12ebfa2a52657aac9925c7f8a6e566d2dda28"
+      },
       "source": {
         "authors": [
           "Nicholas Beaton",
@@ -35,7 +59,7 @@
         "revision": "d1c9a10d29e91fd34ac63e20bcf1549c749162ea",
         "sha256": "1e3a827f41459c97fec379639423bc02cdcb2797a14a87cd93321ac14fbbf4a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e2bea8b8dc69c5e2cf2eb7872a12ebfa2a52657aac9925c7f8a6e566d2dda28"
     }
   }
